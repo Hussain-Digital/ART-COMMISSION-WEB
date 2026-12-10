@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art Commission</title>
+  <meta name="description" content="Portfolio dan pemesanan commission ilustrasi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <!-- =====================================================
+       HALAMAN PUBLIK
+       ===================================================== -->
+  <div id="public-view">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand" id="brand-name">Art Commission</a>
+        <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+          <a href="#portfolio">Portfolio</a>
+          <a href="#pricing">Harga</a>
+          <a href="#order">Order</a>
+          <a href="#leaderboard">Top Klien</a>
+          <a href="#contact">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="announcement" id="announcement" hidden></div>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <span class="status-badge" id="status-badge">Commission</span>
+            <h1 id="hero-name">Nama Artist</h1>
+            <p class="lead" id="hero-tagline"></p>
+            <p class="hero-bio" id="hero-bio"></p>
+            <div class="hero-actions">
+              <a href="#order" class="btn btn-primary">Order Commission</a>
+              <a href="#portfolio" class="btn btn-ghost">Lihat portfolio</a>
+            </div>
+          </div>
+          <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section class="section" id="portfolio">
+        <div class="container">
+          <div class="section-head">
+            <h2>Portfolio</h2>
+            <p>Ketuk gambar untuk memperbesar.</p>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter kategori"></div>
+          <div class="gallery" id="gallery"></div>
+          <p class="empty" id="gallery-empty" hidden>Belum ada karya di kategori ini.</p>
+        </div>
+      </section>
+
+      <!-- HARGA -->
+      <section class="section section-alt" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <h2>Harga commission</h2>
+            <p>Harga per karakter. Background dan detail tambahan bisa didiskusikan lewat chat.</p>
+          </div>
+          <div class="price-list" id="price-list"></div>
+        </div>
+      </section>
+
+      <!-- ORDER -->
+      <section class="section" id="order">
+        <div class="container narrow">
+          <div class="section-head">
+            <h2>Order commission</h2>
+            <p>Isi form, lalu detail pesanan akan terkirim otomatis ke WhatsApp artist.</p>
+          </div>
+
+          <div class="notice" id="order-closed" hidden>
+            Commission sedang tutup. Kamu tetap bisa menghubungi artist lewat kontak di bawah.
+          </div>
+
+          <form class="card form" id="order-form" novalidate>
+            <label>Nama pemesan
+              <input type="text" id="order-name" required maxlength="60" autocomplete="name"
+                     placeholder="Nama atau username">
+            </label>
+            <div class="form-row">
+              <label>Jenis commission
+                <select id="order-service" required></select>
+              </label>
+              <label>Style
+                <select id="order-style" required></select>
+              </label>
+            </div>
+            <label>Deskripsi permintaan
+              <textarea id="order-desc" rows="5" required minlength="10" maxlength="1500"
+                        placeholder="Karakter, pose, ekspresi, warna, link referensi, dan lainnya"></textarea>
+            </label>
+            <p class="order-total" id="order-total"></p>
+            <button type="submit" class="btn btn-primary btn-block" id="order-submit">
+              Kirim pesanan lewat WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section class="section section-alt" id="leaderboard">
+        <div class="container narrow">
+          <div class="section-head">
+            <h2>Top 10 klien</h2>
+            <p>Terima kasih untuk semua yang sudah mempercayakan karakternya.</p>
+          </div>
+          <ol class="rank-list" id="leaderboard-list"></ol>
+        </div>
+      </section>
+
+      <!-- KONTAK -->
+      <section class="section" id="contact">
+        <div class="container narrow">
+          <div class="section-head">
+            <h2>Kontak</h2>
+            <p>Ada pertanyaan sebelum order? Hubungi lewat salah satu di bawah.</p>
+          </div>
+          <div class="contact-list" id="contact-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p id="footer-text">© Art Commission</p>
+        <a href="#home">Kembali ke atas</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================
+       ADMIN PANEL (buka dengan index.html#admin)
+       ===================================================== -->
+  <div id="admin-view" hidden>
+    <header class="site-header">
+      <div class="container header-inner">
+        <span class="brand">Admin Panel</span>
+        <div class="admin-header-actions">
+          <a href="#home" class="btn btn-ghost btn-sm">Lihat website</a>
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn" hidden>Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Setup admin pertama kali -->
+      <form class="card form auth-card" id="setup-form" hidden>
+        <h2>Buat akun admin</h2>
+        <p class="muted">Belum ada admin di browser ini. Buat email dan access key untuk masuk.</p>
+        <label>Email admin
+          <input type="email" name="email" required autocomplete="username">
+        </label>
+        <label>Access key (minimal 8 karakter)
+          <input type="password" name="key" required minlength="8" autocomplete="new-password">
+        </label>
+        <label>Ulangi access key
+          <input type="password" name="key2" required minlength="8" autocomplete="new-password">
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Buat akun admin</button>
+      </form>
+
+      <!-- Login -->
+      <form class="card form auth-card" id="login-form" hidden>
+        <h2>Masuk admin</h2>
+        <label>Email admin
+          <input type="email" name="email" required autocomplete="username">
+        </label>
+        <label>Access key
+          <input type="password" name="key" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+
+      <!-- Dashboard -->
+      <div id="dashboard" hidden>
+        <div class="notice">
+          Data tersimpan di localStorage browser ini saja. Pengunjung di HP lain tidak melihat perubahanmu
+          sampai data disalin ke script.js (lihat tab Data).
+        </div>
+
+        <div class="card status-card">
+          <div>
+            <h2>Status commission</h2>
+            <p class="muted" id="status-text"></p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="status-toggle">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="sr-only">Buka atau tutup commission</span>
+          </label>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" data-tab="general" role="tab" aria-selected="true">Profil &amp; kontak</button>
+          <button type="button" class="tab" data-tab="prices" role="tab" aria-selected="false">Harga</button>
+          <button type="button" class="tab" data-tab="portfolio" role="tab" aria-selected="false">Portfolio</button>
+          <button type="button" class="tab" data-tab="leaderboard" role="tab" aria-selected="false">Leaderboard</button>
+          <button type="button" class="tab" data-tab="data" role="tab" aria-selected="false">Data</button>
+        </div>
+
+        <!-- Tab: Profil & kontak -->
+        <section class="tab-panel" data-panel="general">
+          <form class="card form" id="form-general">
+            <label>Nama artist
+              <input name="artistName" required maxlength="60">
+            </label>
+            <label>Tagline
+              <input name="tagline" maxlength="140">
+            </label>
+            <label>Bio singkat
+              <textarea name="bio" rows="3" maxlength="500"></textarea>
+            </label>
+            <label>Pengumuman (kosongkan untuk menyembunyikan)
+              <input name="announcement" maxlength="200">
+            </label>
+            <div class="form-row">
+              <label>Nomor WhatsApp
+                <input name="whatsapp" inputmode="numeric" placeholder="6281234567890" maxlength="20">
+              </label>
+              <label>Username Instagram
+                <input name="instagram" placeholder="username tanpa @" maxlength="30">
+              </label>
+            </div>
+            <label>Email
+              <input name="email" type="email" maxlength="120">
+            </label>
+            <button type="submit" class="btn btn-primary">Simpan profil</button>
+          </form>
+        </section>
+
+        <!-- Tab: Harga -->
+        <section class="tab-panel" data-panel="prices" hidden>
+          <form class="card form" id="form-prices">
+            <div id="admin-price-list"></div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" id="add-service-btn">Tambah layanan</button>
+              <button type="submit" class="btn btn-primary">Simpan harga</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Tab: Portfolio -->
+        <section class="tab-panel" data-panel="portfolio" hidden>
+          <form class="card form" id="form-artwork">
+            <h3>Tambah karya</h3>
+            <div class="form-row">
+              <label>Judul
+                <input name="title" required maxlength="80">
+              </label>
+              <label>Kategori
+                <select name="category" id="artwork-category"></select>
+              </label>
+            </div>
+            <label>Upload gambar (otomatis dikompres)
+              <input type="file" name="file" accept="image/*">
+            </label>
+            <label>Atau URL gambar
+              <input type="url" name="url" placeholder="https://...">
+            </label>
+            <label>Deskripsi
+              <textarea name="desc" rows="2" maxlength="300"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" id="add-art-btn">Tambah karya</button>
+          </form>
+          <div class="admin-list-head">
+            <h3>Daftar karya</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-demo-art">Hapus semua DEMO</button>
+          </div>
+          <div class="admin-art-list" id="admin-art-list"></div>
+        </section>
+
+        <!-- Tab: Leaderboard -->
+        <section class="tab-panel" data-panel="leaderboard" hidden>
+          <form class="card form" id="form-client">
+            <h3>Tambah klien</h3>
+            <div class="form-row">
+              <label>Nama / username publik
+                <input name="name" required maxlength="40">
+              </label>
+              <label>Jumlah commission
+                <input name="count" type="number" min="0" step="1" required value="1">
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Tambah klien</button>
+          </form>
+          <div class="admin-list-head">
+            <h3>Daftar klien</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-demo-clients">Hapus semua DEMO</button>
+          </div>
+          <div id="admin-client-list"></div>
+        </section>
+
+        <!-- Tab: Data -->
+        <section class="tab-panel" data-panel="data" hidden>
+          <div class="card">
+            <h3>Penyimpanan</h3>
+            <p class="muted" id="storage-usage"></p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" id="export-btn">Download backup (.json)</button>
+              <label class="btn btn-outline file-btn">Import backup
+                <input type="file" id="import-input" accept="application/json,.json">
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Publikasikan ke semua pengunjung</h3>
+            <p class="muted">
+              Salin kode ini, buka script.js, lalu ganti seluruh blok <code>const DEFAULT_DATA = {...};</code>
+              dengan kode ini. Setelah itu upload ulang ketiga file ke hosting.
+            </p>
+            <textarea id="code-output" rows="6" readonly></textarea>
+            <button type="button" class="btn btn-primary" id="copy-code-btn">Salin kode</button>
+          </div>
+
+          <form class="card form" id="form-key">
+            <h3>Ganti access key</h3>
+            <label>Access key sekarang
+              <input type="password" name="current" required autocomplete="current-password">
+            </label>
+            <label>Access key baru (minimal 8 karakter)
+              <input type="password" name="key" required minlength="8" autocomplete="new-password">
+            </label>
+            <label>Ulangi access key baru
+              <input type="password" name="key2" required minlength="8" autocomplete="new-password">
+            </label>
+            <button type="submit" class="btn btn-primary">Ganti access key</button>
+          </form>
+
+          <div class="card danger-zone">
+            <h3>Reset data</h3>
+            <p class="muted">Mengembalikan harga, portfolio, dan leaderboard ke data awal di script.js.</p>
+            <button type="button" class="btn btn-danger" id="reset-btn">Reset ke data awal</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau karya" hidden>
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Tutup">×</button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Karya sebelumnya">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Karya berikutnya">›</button>
+  </div>
+
+  <!-- NOTIFIKASI -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
